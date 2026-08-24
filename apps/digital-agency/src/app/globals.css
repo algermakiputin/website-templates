@@ -1,0 +1,709 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-orange: #F5921E;
+  --color-orange-light: #FFAB40;
+  --color-charcoal: #1A1A1A;
+  --color-charcoal-dark: #0F0F0F;
+  --color-charcoal-mid: #252525;
+  --color-charcoal-light: #333333;
+  --color-offwhite: #F8F8F8;
+  --color-muted: #AAAAAA;
+  --color-muted-dark: #888888;
+
+  /* Fonts */
+  --font-heading: var(--font-oswald), 'Arial Narrow', sans-serif;
+  --font-body: var(--font-lato), 'Arial', sans-serif;
+
+  /* Container widths */
+  --width-container: 1320px;
+
+  /* Spacing scale extensions */
+  --spacing-section: 6rem;
+  --spacing-section-sm: 4rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #ffffff;
+  color: #1A1A1A;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Heading defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+/* Utilities */
+.container-site {
+  max-width: var(--width-container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-site {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-site {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Orange accent line */
+.accent-line {
+  width: 3rem;
+  height: 3px;
+  background-color: #F5921E;
+}
+
+/* Section label (orange small text) */
+.section-label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #F5921E;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Section heading */
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+}
+
+/* Body text */
+.body-text {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #666666;
+}
+
+/* Orange CTA button */
+.btn-orange {
+  display: inline-block;
+  background-color: #F5921E;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.875rem 1.75rem;
+  min-height: 44px;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-orange:hover {
+  background-color: #E07D10;
+  transform: translateY(-1px);
+}
+
+.btn-orange:focus-visible {
+  outline: 2px solid #F5921E;
+  outline-offset: 3px;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Diamond clip shape helper */
+.diamond-clip {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* Diagonal split image */
+.diagonal-clip-right {
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+}
+
+.diagonal-clip-left {
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ─── Hero responsive system ───────────────────────────────────────────────── */
+
+/* Section height: small-viewport unit so mobile browser chrome is accounted for */
+.hero-min-h {
+  min-height: 100vh;   /* fallback */
+  min-height: 100svh;  /* Chrome 108+, Safari 15.4+, Firefox 101+ */
+}
+
+/* Content block top padding tracks the V tip + a fixed gap so the headline
+   always sits a consistent distance below the V point at every breakpoint.
+   Formula: SVG_width × (274/720) ≈ × 0.38 gives the tip position in px.    */
+.hero-content-pad {
+  padding-top: calc(min(72vw, 340px) * 0.38 + 3.5rem); /* mobile: ~56px gap */
+  padding-left:  clamp(20px, 5vw, 24px);
+  padding-right: clamp(20px, 5vw, 24px);
+}
+@media (min-width: 768px) {
+  .hero-content-pad {
+    padding-top: calc(min(46vw, 500px) * 0.38 + 4rem);  /* tablet: ~64px gap */
+    padding-left:  unset;
+    padding-right: unset;
+  }
+}
+@media (min-width: 1280px) {
+  .hero-content-pad {
+    padding-top: calc(min(80vw, 520px) * 0.38 + 4rem);  /* desktop: ~64px gap */
+  }
+}
+
+/* Hero headline — responsive scale without a fixed canvas being shrunk */
+.hero-title {
+  font-size: clamp(2.875rem, 11.5vw, 3.35rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  max-width: min(90vw, 1200px);
+}
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: clamp(4rem, 7vw, 5.25rem);
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+}
+@media (min-width: 1280px) {
+  .hero-title {
+    font-size: clamp(4rem, 6.5vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+}
+
+/* Hero body copy */
+.hero-description {
+  font-size: clamp(1rem, 4.2vw, 1.125rem);
+  line-height: 1.55;
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.70);
+}
+@media (min-width: 768px) {
+  .hero-description {
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+    max-width: 48ch;
+  }
+}
+
+/* Hero CTA — taller touch target than the global default */
+.hero-cta {
+  min-height: 50px !important;
+  padding-left:  28px !important;
+  padding-right: 28px !important;
+}
+
+/* Background image focal point by breakpoint */
+.hero-bg-img {
+  object-position: center 30%;    /* mobile: keep interesting skyline visible */
+}
+@media (min-width: 768px) {
+  .hero-bg-img {
+    object-position: center 40%;  /* tablet */
+  }
+}
+@media (min-width: 1280px) {
+  .hero-bg-img {
+    object-position: center 50%;  /* desktop: current focal point */
+  }
+}
+
+/* ─── Creative Team — asymmetrical connected collage ───────────────────────── */
+
+.creative-section {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  min-height: clamp(720px, 50vw, 940px);
+}
+
+.creative-inner {
+  width: min(100%, 1680px);
+  min-height: inherit;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(360px, 34%) minmax(0, 66%);
+}
+
+.creative-copy {
+  align-self: start;
+  padding-top: clamp(110px, 10vw, 170px);
+  padding-left: clamp(24px, 4vw, 72px);
+  padding-right: clamp(32px, 5vw, 80px);
+  max-width: 560px;
+}
+
+.creative-desc {
+  max-width: 460px;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+.creative-cta {
+  border-radius: 6px !important;
+  min-width: 150px;
+  min-height: 50px !important;
+}
+
+/* Collage stage — allowed to bleed past the container's right edge */
+.creative-collage {
+  position: relative;
+  height: 100%;
+  min-height: inherit;
+  margin-right: min(-7vw, -80px);
+}
+
+.collage-v {
+  position: absolute;
+  width: min(72%, 760px);
+  height: clamp(240px, 24vw, 360px);
+  left: 2%;
+  top: -2%;
+  color: #ff9418;
+  opacity: 0.42;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 45°-rotated tile. White padding forms the diagonal gutters. */
+.diamond {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  background: #fff;
+  padding: clamp(8px, 0.8vw, 14px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.diamond-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Oversized counter-rotated layer keeps the image upright and corner-free. */
+.diamond-fill {
+  position: absolute;
+  width: 142%;
+  height: 142%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  filter: saturate(0.92) contrast(1.04);
+}
+
+.tile-energy .diamond-fill {
+  filter: saturate(1.08) contrast(1.05);
+}
+
+/* ── Desktop composition (≥1200px) ── */
+@media (min-width: 1200px) {
+  .tile-primary {
+    width: clamp(380px, 27vw, 520px);
+    left: -4%;
+    top: 46%;
+    z-index: 3;
+  }
+  .tile-central {
+    width: clamp(360px, 25vw, 480px);
+    left: 26%;
+    top: 16%;
+    z-index: 4;
+  }
+  .tile-portrait {
+    width: clamp(250px, 18vw, 340px);
+    right: 4%;
+    top: -6%;
+    z-index: 5;
+  }
+  .tile-energy {
+    width: clamp(330px, 23vw, 440px);
+    right: -6%;
+    top: 47%;
+    z-index: 4;
+  }
+}
+
+/* ── Tablet (768–1199px): ~40% copy / 60% collage ── */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .creative-inner {
+    grid-template-columns: minmax(320px, 40%) minmax(0, 60%);
+  }
+  .creative-collage {
+    margin-right: min(-5vw, -48px);
+  }
+  .diamond {
+    padding: clamp(8px, 0.9vw, 12px);
+  }
+  .tile-primary {
+    width: clamp(300px, 34vw, 400px);
+    left: -6%;
+    top: 45%;
+    z-index: 3;
+  }
+  .tile-central {
+    width: clamp(280px, 32vw, 380px);
+    left: 24%;
+    top: 15%;
+    z-index: 4;
+  }
+  .tile-portrait {
+    width: clamp(190px, 22vw, 260px);
+    right: 2%;
+    top: -6%;
+    z-index: 5;
+  }
+  .tile-energy {
+    width: clamp(250px, 29vw, 340px);
+    right: -8%;
+    top: 47%;
+    z-index: 4;
+  }
+}
+
+/* ── Mobile (<768px): stacked, simplified 3-tile collage ── */
+@media (max-width: 767px) {
+  .creative-section {
+    min-height: 0;
+  }
+  .creative-inner {
+    display: block;
+  }
+  .creative-copy {
+    max-width: none;
+    padding-top: clamp(56px, 12vw, 80px);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .creative-desc {
+    max-width: none;
+  }
+  .creative-collage {
+    position: relative;
+    height: clamp(430px, 118vw, 520px);
+    margin: 1.5rem 0 0;
+    overflow: hidden;
+  }
+  .diamond {
+    padding: clamp(6px, 1.6vw, 8px);
+  }
+  .collage-v {
+    width: min(88%, 480px);
+    height: clamp(150px, 42vw, 210px);
+    left: 6%;
+    top: 2%;
+    opacity: 0.4;
+  }
+  .tile-primary {
+    width: clamp(230px, 62vw, 300px);
+    left: -8%;
+    top: 34%;
+    z-index: 3;
+  }
+  .tile-central {
+    width: clamp(180px, 46vw, 230px);
+    left: 34%;
+    top: 2%;
+    z-index: 4;
+  }
+  .tile-energy {
+    width: clamp(190px, 50vw, 250px);
+    right: -12%;
+    top: 40%;
+    z-index: 4;
+  }
+  /* Least-important tile hidden on mobile */
+  .tile-portrait {
+    display: none;
+  }
+}
+
+/* ─── Footer — compact contact bands + upward chevron ──────────────────────── */
+
+/* Upper band: heading + social row */
+.contact-social {
+  position: relative;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background: #111;
+}
+
+.contact-social-heading {
+  margin: 0 0 32px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.contact-social-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.social-link {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  color: #F5921E;
+  border-color: #F5921E;
+  background-color: rgba(245, 146, 30, 0.1);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid #F5921E;
+  outline-offset: 2px;
+}
+
+/* Lower band: contact grid + chevron + copyright */
+.contact-footer {
+  position: relative;
+  min-height: 350px;
+  padding: 48px 24px 48px;
+  overflow: hidden;
+  background: #202020;
+}
+
+.contact-grid {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(48px, 7vw, 120px);
+}
+
+.contact-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  text-align: left;
+}
+
+.contact-icon {
+  color: #ff9418;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 2px;
+}
+
+.contact-content h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.contact-content a,
+.contact-content p {
+  margin: 0;
+  font-family: var(--font-body);
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.contact-content a {
+  transition: color 0.18s ease;
+}
+
+.contact-content a:hover,
+.contact-content a:focus-visible {
+  color: #F5921E;
+}
+
+/* Decorative upward chevron — never the copyright's positioning container.
+   Sizing/visibility is set per breakpoint below. */
+.footer-chevron {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  color: #ff9418;
+  pointer-events: none;
+}
+
+/* Copyright — in normal document flow by default; only desktop pins it above
+   the full triangle. Always sits on its own layer above the decoration. */
+.footer-copyright {
+  position: relative;
+  z-index: 1;
+  width: min(92%, 520px);
+  margin-inline: auto;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.52);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.footer-copyright a {
+  color: #F5921E;
+  transition: color 0.18s ease;
+}
+
+.footer-copyright a:hover,
+.footer-copyright a:focus-visible {
+  color: #FFAB40;
+}
+
+/* ── Desktop (≥1100px): full upward triangle, copyright pinned above it ── */
+@media (min-width: 1100px) {
+  .contact-footer {
+    padding-bottom: 190px;
+  }
+  /* Full triangle, hero-matched width & proportions */
+  .footer-chevron {
+    width: min(80vw, 520px);
+    aspect-ratio: 720 / 280;
+    height: auto;
+  }
+  /* Independently positioned above the triangle with clearance from the lines */
+  .footer-copyright {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    width: min(60%, 300px);
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Tablet (768–1099px): shallow decorative chevron, copyright in flow ── */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .contact-grid {
+    gap: clamp(32px, 5vw, 64px);
+  }
+  .contact-footer {
+    padding-bottom: 165px;
+  }
+  .footer-chevron {
+    width: min(70vw, 560px);
+    aspect-ratio: auto;
+    height: 130px;
+  }
+  .footer-copyright {
+    margin-top: 32px;
+  }
+}
+
+/* ── Mobile (<768px): no triangle, orange divider above copyright ── */
+@media (max-width: 767px) {
+  .contact-social {
+    min-height: 0;
+    padding: 40px 24px;
+  }
+  .contact-social-row {
+    gap: 13px;
+    max-width: 320px;
+  }
+  .contact-footer {
+    padding: 40px 24px 28px;
+  }
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    width: min(100%, 340px);
+  }
+  .footer-chevron {
+    display: none;
+  }
+  .footer-copyright {
+    margin-top: 32px;
+    width: min(90%, 320px);
+    font-size: 0.75rem;
+  }
+  /* Centred orange divider replaces the triangle as the section closer */
+  .footer-copyright::before {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 2px;
+    margin: 0 auto 24px;
+    background: #ff9418;
+  }
+}

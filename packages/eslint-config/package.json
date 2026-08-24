@@ -1,0 +1,12 @@
+{
+  "name": "@templates/eslint-config",
+  "version": "0.0.1",
+  "private": true,
+  "exports": {
+    "./next": "./next.mjs"
+  },
+  "peerDependencies": {
+    "eslint": "^9",
+    "eslint-config-next": ">=16"
+  }
+}

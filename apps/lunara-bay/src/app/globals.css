@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #23384D;
+  --color-navy-light: #2d4a65;
+  --color-navy-dark: #1a2b3a;
+  --color-green: #28C978;
+  --color-green-dark: #1fa862;
+  --color-warm-white: #FCFCFA;
+  --color-gray-bg: #F3F6F5;
+  --color-body: #17212B;
+  --color-muted: #6b7a8a;
+  --color-border: #dde3e0;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: #FCFCFA;
+  color: #17212B;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #28C978;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: #23384D;
+  color: #FCFCFA;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0 0 8px 8px;
+  font-weight: 600;
+  z-index: 9999;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* ─── Hero → Booking-mosaic overlap ────────────────────── */
+
+/*
+ * The section-level negative margin pulls the entire mosaic section
+ * (including its background) up over the hero. The gradient background
+ * is transparent for exactly the overlap distance so the hero photograph
+ * stays visible behind the card tops. It then snaps to the page-section
+ * colour so everything below the overlap looks normal.
+ *
+ * Using a CSS custom property keeps the margin and the gradient stop
+ * in sync at every breakpoint — the two values must always match.
+ */
+.booking-mosaic-section {
+  --hero-overlap: 0px;
+  position: relative;
+  z-index: 10;
+  margin-top: calc(-1 * var(--hero-overlap));
+  background: #F3F6F5; /* mobile: no overlap, solid background */
+}
+
+@media (min-width: 640px) {
+  .booking-mosaic-section {
+    --hero-overlap: 72px;
+    background: linear-gradient(
+      to bottom,
+      transparent var(--hero-overlap),
+      #F3F6F5 var(--hero-overlap)
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .booking-mosaic-section {
+    --hero-overlap: 112px;
+    background: linear-gradient(
+      to bottom,
+      transparent var(--hero-overlap),
+      #F3F6F5 var(--hero-overlap)
+    );
+  }
+}
+
+/* ─── Hero ──────────────────────────────────────────────── */
+
+.hero-title {
+  width: min(100%, 1020px);
+  max-width: 1020px;
+  font-size: clamp(4.25rem, 4.8vw, 5.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* Forced desktop line-break — hidden below 1180 px */
+.hero-break {
+  display: none;
+}
+@media (min-width: 1180px) {
+  .hero-break { display: block; }
+}
+
+/* Layered hero overlay */
+.hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(20, 47, 66, 0.84) 0%,
+      rgba(20, 47, 66, 0.62) 34%,
+      rgba(20, 47, 66, 0.22) 62%,
+      rgba(20, 47, 66, 0.28) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(20, 47, 66, 0.4) 0%,
+      transparent 58%
+    );
+}
+
+/* Two-column hero grid — single column on mobile/small tablet */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.65fr);
+    gap: clamp(48px, 5vw, 96px);
+  }
+}
+
+/* "At a glance" number + label */
+.fact-number {
+  font-size: clamp(2rem, 2.5vw, 2.75rem);
+  line-height: 1;
+  font-weight: 600;
+  color: white;
+}
+.fact-label {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.76);
+}
